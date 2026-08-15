@@ -178,11 +178,12 @@ open class PKTouchBarMouseController: PKTouchBarController, PKScreenEdgeMouseDel
 			updateCursorLocation(nil)
 			return
 		}
-		cursorView = NSImageView(image: cursor.image)
-		cursorView?.frame.size = NSSize(width: 20, height: 20)
-		cursorView?.wantsLayer = true
-		parentView?.addSubview(cursorView!)
-		cursorView?.layer?.zPosition = 999
+		let newCursorView = NSImageView(image: cursor.image)
+		newCursorView.frame.size = NSSize(width: 20, height: 20)
+		newCursorView.wantsLayer = true
+		cursorView = newCursorView
+		parentView?.addSubview(newCursorView)
+		newCursorView.layer?.zPosition = 999
 		updateCursorLocation(location)
 	}
 	
@@ -206,10 +207,11 @@ open class PKTouchBarMouseController: PKTouchBarController, PKScreenEdgeMouseDel
 		guard let info = info, let filepath = filepath else {
 			return
 		}
-		draggingInfoView = PKDraggingInfoView(filepath: URL(fileURLWithPath: filepath))
-		draggingInfoView?.wantsLayer = true
-		parentView?.addSubview(draggingInfoView!, positioned: .below, relativeTo: cursorView)
-		draggingInfoView?.layer?.zPosition = 998
+		let newDraggingInfoView = PKDraggingInfoView(filepath: URL(fileURLWithPath: filepath))
+		newDraggingInfoView.wantsLayer = true
+		draggingInfoView = newDraggingInfoView
+		parentView?.addSubview(newDraggingInfoView, positioned: .below, relativeTo: cursorView)
+		newDraggingInfoView.layer?.zPosition = 998
 		updateDraggingInfoLocation(info.draggingLocation, animated: false)
 	}
 	
